@@ -62,11 +62,12 @@ export default defineConfig(({mode}) => {
         '@': path.resolve(__dirname, '.'),
       },
     },
-    // Multi-page app: portfolio (index.html) + standalone game (game.html)
+    // Independent entries for the portfolio, creators landing, and game.
     build: {
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
+          creators: path.resolve(__dirname, 'creators.html'),
           game: path.resolve(__dirname, 'game.html'),
         },
       },

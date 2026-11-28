@@ -283,6 +283,11 @@ async function startServer() {
     }
   });
 
+  app.get(/^\/(?:creadores\/?|creators\/|creators\.html)$/, (req, res) => {
+    const query = req.originalUrl.slice(req.path.length);
+    res.redirect(308, `/creators${query}`);
+  });
+
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const { createServer: createViteServer } = await import("vite");
@@ -290,9 +295,21 @@ async function startServer() {
       server: { middlewareMode: true },
       appType: "spa",
     });
+    app.get(/^\/creators$/, async (req, res, next) => {
+      try {
+        const template = readFileSync(path.join(process.cwd(), 'creators.html'), 'utf-8');
+        const html = await vite.transformIndexHtml(req.originalUrl, template);
+        res.type('html').send(html);
+      } catch (error) {
+        next(error);
+      }
+    });
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
+    app.get(/^\/creators$/, (_req, res) => {
+      res.sendFile(path.join(distPath, 'creators.html'));
+    });
     app.use(express.static(distPath));
     app.get('*', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));

@@ -22,7 +22,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeTab, setActiveTab })
         Skip to main content
       </a>
     <header className="fixed top-3.5 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-xl sm:w-auto transition-all duration-500 ease-out select-none">
-      <div className="h-11 sm:h-12 px-3 sm:px-4 py-1 flex items-center justify-between gap-3 sm:gap-6 rounded-full border transition-all duration-300 bg-white/80 border-neutral-200/70 text-neutral-900 shadow-[0_8px_30px_rgba(0,0,0,0.04)] backdrop-blur-xl">
+      <div className="h-11 sm:h-12 px-2 sm:px-4 py-1 flex items-center justify-between gap-1 sm:gap-6 rounded-full border transition-all duration-300 bg-white/80 border-neutral-200/70 text-neutral-900 shadow-[0_8px_30px_rgba(0,0,0,0.04)] backdrop-blur-xl">
         {/* Brand logo & name */}
         <button
           type="button"
@@ -53,7 +53,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeTab, setActiveTab })
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 aria-current={isTabActive ? 'page' : undefined}
-                className={`px-3 py-1 rounded-full transition-all duration-200 cursor-pointer text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 ${
+                  className={`px-1.5 sm:px-3 py-1 rounded-full transition-all duration-200 cursor-pointer text-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 ${
                   isTabActive 
                     ? 'bg-neutral-150/70 text-neutral-950 font-semibold shadow-3xs' 
                     : 'text-neutral-500 hover:text-neutral-900 font-medium'
@@ -63,6 +63,12 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeTab, setActiveTab })
               </button>
             );
           })}
+          <a
+            href="/creators"
+            className="px-1.5 sm:px-3 py-1 rounded-full text-neutral-500 font-medium hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+          >
+            Creators
+          </a>
         </nav>
 
         {/* Right Section: Icon Buttons (WhatsApp + Mail) */}
