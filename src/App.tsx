@@ -138,23 +138,48 @@ function ExistingPortfolio() {
           </div>
         </div>
 
-        {/* Featured Case Studies Grid */}
-        <section id="selected-work" className="space-y-8 scroll-mt-24">
-          <div className="space-y-2">
-            <p className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">Selected work</p>
-            <h2 className="font-headline text-2xl sm:text-3xl font-light text-neutral-900 tracking-tight">Product decisions in context.</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto w-full">
-            {useCases.map((project, idx) => (
-            <CaseStudyCard 
-              key={project.id}
-              project={project} 
-              idx={idx} 
-              onOpen={() => setSelectedProjectForModal(project)} 
-            />
+        <section aria-labelledby="skills-heading" className="space-y-4">
+          <h2 id="skills-heading" className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">Skills</h2>
+          <dl className="space-y-3 font-sans text-sm leading-relaxed">
+            {portfolioContent.skills.map(({ category, details }) => (
+              <div key={category} className="grid gap-x-6 gap-y-1 sm:grid-cols-[16rem_1fr]">
+                <dt className="font-semibold text-neutral-900">{category}</dt>
+                <dd className="text-neutral-600">{details}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
         </section>
+
+        <div className="space-y-8">
+          {/* Featured Case Studies Grid */}
+          <section id="selected-work" className="space-y-8 scroll-mt-24">
+            <div className="space-y-2">
+              <p className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">Selected work</p>
+              <h2 className="font-headline text-2xl sm:text-3xl font-light text-neutral-900 tracking-tight">Product decisions in context.</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto w-full">
+              {useCases.map((project, idx) => (
+                <CaseStudyCard
+                  key={project.id}
+                  project={project}
+                  idx={idx}
+                  onOpen={() => setSelectedProjectForModal(project)}
+                />
+              ))}
+            </div>
+          </section>
+
+          <figure className="space-y-3">
+            <figcaption className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">Enterprise clients at BigID</figcaption>
+            <ul className="grid max-w-3xl grid-cols-3 gap-3 sm:grid-cols-6">
+              {portfolioContent.enterpriseClients.map(({ name, logo }) => (
+                <li key={name}>
+                  <img src={`/enterprise-clients/${logo}`} alt={name} width={112} height={26} className="h-[26px] w-full max-w-28 object-contain" />
+                </li>
+              ))}
+            </ul>
+          </figure>
+        </div>
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start border-t border-neutral-200 pt-10">
           <h2 className="lg:col-span-5 font-headline text-2xl sm:text-3xl font-light text-neutral-900 tracking-tight">
