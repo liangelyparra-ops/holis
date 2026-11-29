@@ -4,7 +4,7 @@ export const portfolioContent = {
   specialization: 'B2B SaaS · AI · Enterprise Systems',
   headline: 'I make complex systems understandable.',
   summary:
-    'I design enterprise SaaS and AI-assisted workflows that help people understand information and make decisions. My experience spans building illow’s core product and continuing its evolution at BigID after the acquisition.',
+    'I design enterprise SaaS and AI-assisted workflows that help people understand information and make decisions. At BigID, I design for global enterprise clients. I joined through the acquisition of illow, where I led the core product experience as its sole UX designer.',
   location: 'Based in Buenos Aires · Working remotely across time zones.',
   email: 'liangelyp@gmail.com',
   linkedin: 'https://www.linkedin.com/in/liangely-diseno-grafico/',
@@ -13,14 +13,16 @@ export const portfolioContent = {
   resumeUrl: '/resume/lia-parra-resume.pdf',
   experience: [
     {
-      company: 'illow',
-      context: 'Privacy and consent management',
-      dates: '2021–2024',
+      company: 'BigID',
+      role: 'Senior UX & Product Designer',
+      context: 'Israeli Privacy & Security Unicorn',
+      dates: '2024–2026',
     },
     {
-      company: 'BigID',
-      context: 'Data privacy and governance',
-      dates: '2024–2026',
+      company: 'illow',
+      role: 'Product Designer & Marketing Lead',
+      context: 'B2B SaaS Privacy & Consent Management',
+      dates: '2021–2024',
     },
   ],
   recognition: {
@@ -59,5 +61,5 @@ export const portfolioContent = {
     { name: 'Walmart', logo: 'walmart.png' },
   ],
   shortAbout:
-    'At illow, I initially owned visual identity and marketing design before becoming the company’s sole UX designer and leading the core product experience. Following the acquisition, I continued working at BigID on enterprise privacy and AI-related workflows. My background in graphic design informs the clarity and visual execution of my product work.',
+    'At BigID, I worked on enterprise privacy and AI-assisted workflows after leading illow’s core product experience as its sole UX designer. I was part of illow’s founding team and also led its visual identity and marketing design. My background in graphic design informs the clarity and visual execution of my product work.',
 } as const;

@@ -3,6 +3,13 @@ import { Download, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { portfolioContent } from '../../data/portfolioContent';
 import { CareerTimeline } from './CareerTimeline';
 
+const productTimeline = [
+  ...portfolioContent.experience.map(({ company, dates, role }) => ({ period: dates, role: company, description: role })),
+  { period: '2023', role: '12+ G2 badges', description: 'Best Usability, Easiest Setup, and more.' },
+  { period: '2023', role: 'UX/UI Design', description: 'UTN Buenos Aires.' },
+  { period: '2009–2013', role: 'B.A. in Graphic Design', description: 'Universidad Rafael Belloso Chacín.' },
+];
+
 export const ContactSection: React.FC = () => {
   return (
     <div className="max-w-6xl w-full mx-auto px-5 sm:px-12 py-10 sm:py-16 space-y-16 md:space-y-24 text-left">
@@ -24,10 +31,10 @@ export const ContactSection: React.FC = () => {
             I’m a Senior Product Designer focused on complex B2B SaaS, AI-assisted workflows and enterprise systems. I work on products where people need to understand dense information, evaluate system suggestions and stay in control of consequential decisions.
           </p>
           <p>
-            I joined illow through brand and marketing design, owning its visual identity, website and communication system. As the product grew, I moved into its core experience and became the company’s sole UX designer. That progression shaped how I work today: visual quality matters, but it has to support clear interaction, reusable patterns and a coherent product model.
+            At BigID, an Israeli privacy and security unicorn, I worked on enterprise privacy, governance, and AI-assisted workflows. I joined through the acquisition of illow and partnered with product and engineering from problem definition through handoff and implementation, translating technical constraints into interfaces people could inspect and act on.
           </p>
           <p>
-            After illow’s acquisition, I continued working on the product at BigID. The context changed from a startup environment to enterprise privacy and governance, bringing denser data, broader organizational requirements and AI-related workflows. I partnered with product and engineering from problem definition through handoff and implementation, translating technical constraints into interfaces people could inspect and act on.
+            As a founding team member at illow, I led brand and marketing design, owning its visual identity, website, and communication system. As the product grew, I moved into its core experience and became the company’s sole UX designer. That progression shaped how I work today: visual quality matters, but it has to support clear interaction, reusable patterns and a coherent product model.
           </p>
           <p>
             My background is in Graphic Design, with additional UX/UI training. I’m based in Buenos Aires and work remotely across time zones in Spanish and English. Outside product work, I keep a visual practice through fine arts and painting.
@@ -35,8 +42,7 @@ export const ContactSection: React.FC = () => {
         </div>
       </section>
 
-      {/* Trayectoria / Timeline */}
-      <CareerTimeline className="!my-0 !px-0" />
+      <CareerTimeline className="!my-0 !px-0" heading="Career timeline" items={productTimeline} />
 
       <section id="contact" className="custom-glass border border-neutral-200/60 rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xs" aria-labelledby="contact-heading">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">

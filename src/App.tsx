@@ -121,15 +121,19 @@ function ExistingPortfolio() {
             <p className="text-xs font-bold uppercase tracking-widest text-stone-500 font-mono">Product experience across startup and enterprise</p>
             <div className="space-y-3">
               {portfolioContent.experience.map((item) => (
-                <div key={item.company} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-stone-200 pb-3 last:border-0 last:pb-0">
-                  <p className="font-headline text-lg font-semibold text-stone-900">{item.company}</p>
-                  <p className="font-sans text-sm text-stone-600">{item.context} · {item.dates}</p>
+                <div key={item.company} className="space-y-1 border-b border-stone-200 pb-3 last:border-0 last:pb-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <p className="font-headline text-lg font-semibold text-stone-900">{item.company}</p>
+                    <p className="font-sans text-sm text-stone-600">{item.dates} · Remote</p>
+                  </div>
+                  <p className="font-sans text-sm font-semibold text-stone-900">{item.role}</p>
+                  <p className="font-sans text-sm text-stone-600">{item.context}</p>
                 </div>
               ))}
             </div>
-            <p className="font-sans text-sm text-stone-600 leading-relaxed">
-              Continued working on the product after illow’s acquisition by BigID.
-            </p>
+            <a href="#enterprise-clients" className="inline-block font-sans text-sm font-semibold text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-900">
+              Enterprise clients at BigID
+            </a>
           </div>
           <div className="space-y-3 lg:border-l lg:border-stone-200 lg:pl-8">
             <p className="text-xs font-bold uppercase tracking-widest text-stone-500 font-mono">Product recognition</p>
@@ -169,7 +173,7 @@ function ExistingPortfolio() {
             </div>
           </section>
 
-          <figure className="space-y-3">
+          <figure id="enterprise-clients" className="space-y-3 scroll-mt-24">
             <figcaption className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">Enterprise clients at BigID</figcaption>
             <ul className="grid max-w-3xl grid-cols-3 gap-3 sm:grid-cols-6">
               {portfolioContent.enterpriseClients.map(({ name, logo }) => (

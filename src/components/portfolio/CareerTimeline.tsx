@@ -34,7 +34,11 @@ const defaultTimelineItems: TimelineItem[] = [
   },
 ];
 
-export const CareerTimeline: React.FC<{ className?: string }> = ({ className = '' }) => {
+export const CareerTimeline: React.FC<{ className?: string; heading?: string; items?: readonly TimelineItem[] }> = ({
+  className = '',
+  heading = 'Trayectoria',
+  items = defaultTimelineItems,
+}) => {
   return (
     <section className={`lp-timeline w-full ${className}`} aria-labelledby="lp-timeline-title">
       <style>{`
@@ -129,9 +133,9 @@ export const CareerTimeline: React.FC<{ className?: string }> = ({ className = '
         }
       `}</style>
 
-      <h2 id="lp-timeline-title" className="lp-timeline-heading">Trayectoria</h2>
+      <h2 id="lp-timeline-title" className="lp-timeline-heading">{heading}</h2>
       <ol>
-        {defaultTimelineItems.map((item, idx) => (
+        {items.map((item, idx) => (
           <li key={idx}>
             <div className="lp-timeline-header">
               <h3>{item.role}</h3>
