@@ -30,28 +30,6 @@ export const portfolioContent = {
     description:
       'During my tenure as illow’s sole UX designer, the product earned G2 recognition including Best Usability, Easiest Setup and Most Implementable in Fall 2023.',
   },
-  skills: [
-    {
-      category: 'AI Prototyping & Design-to-Code',
-      details: 'Claude Code · Cursor · Lovable · v0 · Figma Make · Figma MCP · Code Connect',
-    },
-    {
-      category: 'Design Systems for AI',
-      details: 'Design tokens · Component libraries · Atomic Design · Agent configuration for design systems (SKILL.md, DESIGN.md, context files)',
-    },
-    {
-      category: 'Product & Enterprise UX',
-      details: 'Enterprise UX · Information architecture · Interaction design · WCAG 2.1 AA accessibility',
-    },
-    {
-      category: 'Core Tools & Frontend',
-      details: 'Figma · Google AI Studio · React (basic) · Tailwind CSS',
-    },
-    {
-      category: 'Languages',
-      details: 'Spanish (Native) · English (Advanced / Business proficient)',
-    },
-  ],
   enterpriseClients: [
     { name: 'FedEx', logo: 'fedex.png' },
     { name: 'Bank of America', logo: 'bank-of-america.png' },

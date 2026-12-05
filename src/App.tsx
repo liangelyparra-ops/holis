@@ -142,18 +142,6 @@ function ExistingPortfolio() {
           </div>
         </div>
 
-        <section aria-labelledby="skills-heading" className="space-y-4">
-          <h2 id="skills-heading" className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">Skills</h2>
-          <dl className="space-y-3 font-sans text-sm leading-relaxed">
-            {portfolioContent.skills.map(({ category, details }) => (
-              <div key={category} className="grid gap-x-6 gap-y-1 sm:grid-cols-[16rem_1fr]">
-                <dt className="font-semibold text-neutral-900">{category}</dt>
-                <dd className="text-neutral-600">{details}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
         <div className="space-y-8">
           {/* Featured Case Studies Grid */}
           <section id="selected-work" className="space-y-8 scroll-mt-24">
