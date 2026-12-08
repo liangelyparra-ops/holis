@@ -128,12 +128,18 @@ function ExistingPortfolio() {
                   </div>
                   <p className="font-sans text-sm font-semibold text-stone-900">{item.role}</p>
                   <p className="font-sans text-sm text-stone-600">{item.context}</p>
+                  {item.company === 'BigID' && (
+                    <ul aria-label="Enterprise clients" className="grid grid-cols-3 gap-3 pt-3 sm:grid-cols-6">
+                      {portfolioContent.enterpriseClients.map(({ name, logo }) => (
+                        <li key={name}>
+                          <img src={`/enterprise-clients/${logo}`} alt={name} width={112} height={26} className="h-[26px] w-full max-w-28 object-contain" />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               ))}
             </div>
-            <a href="#enterprise-clients" className="inline-block font-sans text-sm font-semibold text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-900">
-              Enterprise clients at BigID
-            </a>
           </div>
           <div className="space-y-3 lg:border-l lg:border-stone-200 lg:pl-8">
             <p className="text-xs font-bold uppercase tracking-widest text-stone-500 font-mono">Product recognition</p>
@@ -160,17 +166,6 @@ function ExistingPortfolio() {
               ))}
             </div>
           </section>
-
-          <figure id="enterprise-clients" className="space-y-3 scroll-mt-24">
-            <figcaption className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">Enterprise clients at BigID</figcaption>
-            <ul className="grid max-w-3xl grid-cols-3 gap-3 sm:grid-cols-6">
-              {portfolioContent.enterpriseClients.map(({ name, logo }) => (
-                <li key={name}>
-                  <img src={`/enterprise-clients/${logo}`} alt={name} width={112} height={26} className="h-[26px] w-full max-w-28 object-contain" />
-                </li>
-              ))}
-            </ul>
-          </figure>
         </div>
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start border-t border-neutral-200 pt-10">
