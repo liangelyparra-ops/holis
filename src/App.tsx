@@ -96,9 +96,6 @@ function ExistingPortfolio() {
             <p className="font-sans text-base sm:text-lg text-stone-700 max-w-2xl leading-relaxed">
               {portfolioContent.summary}
             </p>
-            <p className="font-mono text-xs uppercase tracking-wider text-neutral-500">
-              {portfolioContent.specialization}
-            </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a href="#selected-work" className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-neutral-950 text-white font-sans text-sm font-semibold hover:bg-black transition-colors">
                 View selected work
@@ -116,37 +113,35 @@ function ExistingPortfolio() {
         </div>
 
         {/* Professional context and externally attributed recognition */}
-        <div className="bg-stone-50 border border-stone-200/80 rounded-2xl p-6 sm:p-8 shadow-xs text-left grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <div className="space-y-4">
-            <p className="text-xs font-bold uppercase tracking-widest text-stone-500 font-mono">Product experience across startup and enterprise</p>
-            <div className="space-y-3">
-              {portfolioContent.experience.map((item) => (
-                <div key={item.company} className="space-y-1 border-b border-stone-200 pb-3 last:border-0 last:pb-0">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <p className="font-headline text-lg font-semibold text-stone-900">{item.company}</p>
-                    <p className="font-sans text-sm text-stone-600">{item.dates} · Remote</p>
-                  </div>
-                  <p className="font-sans text-sm font-semibold text-stone-900">{item.role}</p>
-                  <p className="font-sans text-sm text-stone-600">{item.context}</p>
-                  {item.company === 'BigID' && (
-                    <ul aria-label="Enterprise clients" className="grid grid-cols-3 gap-3 pt-3 sm:grid-cols-6">
-                      {portfolioContent.enterpriseClients.map(({ name, logo }) => (
-                        <li key={name}>
-                          <img src={`/enterprise-clients/${logo}`} alt={name} width={112} height={26} className="h-[26px] w-full max-w-28 object-contain" />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+        <section aria-label="Experience and recognition" className="bg-stone-50 border border-stone-200/80 rounded-2xl shadow-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-stone-200">
+            {portfolioContent.experience.map((item) => (
+              <div key={item.company} className="space-y-1 p-6 sm:p-8">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <h2 className="font-headline text-lg font-semibold text-stone-900">{item.company}</h2>
+                  <p className="font-sans text-sm text-stone-600">{item.dates} · Remote</p>
                 </div>
-              ))}
-            </div>
+                <p className="font-sans text-sm font-semibold text-stone-900">{item.role}</p>
+                <p className="font-sans text-sm text-stone-600">{item.context}</p>
+                {item.company === 'BigID' && (
+                  <ul aria-label="Enterprise clients" className="grid grid-cols-3 items-center gap-3 pt-4 sm:grid-cols-6">
+                    {portfolioContent.enterpriseClients.map(({ name, logo }) => (
+                      <li key={name}>
+                        <img src={`/enterprise-clients/${logo}`} alt={name} width={112} height={26} className="h-[26px] w-full max-w-28 object-contain" />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {item.company === 'illow' && (
+                  <div className="pt-4">
+                    <p className="font-sans text-sm font-semibold text-stone-900">{portfolioContent.recognition.title}</p>
+                    <p className="font-sans text-xs text-stone-600 leading-relaxed">{portfolioContent.recognition.description}</p>
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
-          <div className="space-y-3 lg:border-l lg:border-stone-200 lg:pl-8">
-            <p className="text-xs font-bold uppercase tracking-widest text-stone-500 font-mono">Product recognition</p>
-            <h2 className="font-headline text-2xl font-semibold text-stone-900">{portfolioContent.recognition.title}</h2>
-            <p className="font-sans text-sm text-stone-600 leading-relaxed">{portfolioContent.recognition.description}</p>
-          </div>
-        </div>
+        </section>
 
         <div className="space-y-8">
           {/* Featured Case Studies Grid */}
@@ -155,7 +150,7 @@ function ExistingPortfolio() {
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">Selected work</p>
               <h2 className="font-headline text-2xl sm:text-3xl font-light text-neutral-900 tracking-tight">Product decisions in context.</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
               {useCases.map((project, idx) => (
                 <CaseStudyCard
                   key={project.id}
@@ -168,23 +163,11 @@ function ExistingPortfolio() {
           </section>
         </div>
 
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start border-t border-neutral-200 pt-10">
-          <h2 className="lg:col-span-5 font-headline text-2xl sm:text-3xl font-light text-neutral-900 tracking-tight">
-            From startup product building to enterprise systems.
-          </h2>
-          <div className="lg:col-span-7 space-y-5">
-            <p className="font-sans text-base text-neutral-600 leading-relaxed">{portfolioContent.shortAbout}</p>
-            <button type="button" onClick={() => setActiveTab('CONTACT')} className="font-sans text-sm font-semibold text-neutral-900 underline underline-offset-4 decoration-neutral-300 hover:decoration-neutral-900 cursor-pointer">
-              More about me
-            </button>
-          </div>
-        </section>
-
         {/* Experimental work remains separate from selected product cases */}
         <section className="max-w-6xl mx-auto w-full space-y-6" aria-labelledby="experiments-heading">
           <div className="space-y-2">
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-neutral-500">Experiments</p>
-            <h2 id="experiments-heading" className="font-headline text-2xl sm:text-3xl font-light text-neutral-900 tracking-tight">Playful prototypes and live builds.</h2>
+            <h2 id="experiments-heading" className="font-headline text-2xl sm:text-3xl font-light text-neutral-900 tracking-tight">Prototypes I build to learn.</h2>
           </div>
           <PapelitoCaseCard />
         </section>
