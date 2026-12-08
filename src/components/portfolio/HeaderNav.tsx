@@ -7,7 +7,6 @@ interface HeaderNavProps {
 }
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({ activeTab, setActiveTab }) => {
-  const isProductPage = typeof window !== 'undefined' && window.location.pathname.replace(/\/+$/, '') === '/product';
   const navItems = [
     { id: 'IMPACT', label: 'Work' },
     { id: 'CONTACT', label: 'About' }
@@ -64,14 +63,6 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ activeTab, setActiveTab })
               </button>
             );
           })}
-          {!isProductPage && (
-            <a
-              href="/creators"
-              className="px-1.5 sm:px-3 py-1 rounded-full text-neutral-500 font-medium hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
-            >
-              Creators
-            </a>
-          )}
         </nav>
 
         {/* Right Section: Icon Buttons (WhatsApp + Mail) */}

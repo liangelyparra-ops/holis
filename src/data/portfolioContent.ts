@@ -4,7 +4,7 @@ export const portfolioContent = {
   specialization: 'B2B SaaS · AI · Enterprise Systems',
   headline: 'I make complex systems understandable.',
   summary:
-    'I design enterprise SaaS and AI-assisted workflows that help people understand information and make decisions. At BigID, I design for global enterprise clients. I joined through the acquisition of illow, where I led the core product experience as its sole UX designer.',
+    'I design enterprise SaaS and AI-assisted workflows that help people understand information and make decisions. At BigID, I designed for global enterprise clients. I joined through the acquisition of illow, where I led the core product experience as its sole UX designer.',
   location: 'Based in Buenos Aires · Working remotely across time zones.',
   email: 'liangelyp@gmail.com',
   linkedin: 'https://www.linkedin.com/in/liangely-diseno-grafico/',
