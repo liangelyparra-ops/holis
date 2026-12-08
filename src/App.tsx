@@ -124,10 +124,10 @@ function ExistingPortfolio() {
                 <p className="font-sans text-sm font-semibold text-stone-900">{item.role}</p>
                 <p className="font-sans text-sm text-stone-600">{item.context}</p>
                 {item.company === 'BigID' && (
-                  <ul aria-label="Enterprise clients" className="grid grid-cols-3 items-center gap-3 pt-4 sm:grid-cols-6">
-                    {portfolioContent.enterpriseClients.map(({ name, logo }) => (
+                  <ul aria-label="Enterprise clients" className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-4">
+                    {portfolioContent.enterpriseClients.map(({ name, logo, height }) => (
                       <li key={name}>
-                        <img src={`/enterprise-clients/${logo}`} alt={name} width={112} height={26} className="h-[26px] w-full max-w-28 object-contain" />
+                        <img src={`/enterprise-clients/${logo}`} alt={name} style={{ height }} className="w-auto opacity-60" />
                       </li>
                     ))}
                   </ul>

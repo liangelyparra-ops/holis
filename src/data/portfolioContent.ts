@@ -31,12 +31,12 @@ export const portfolioContent = {
       'During my tenure as illow’s sole UX designer, the product earned G2 recognition including Best Usability, Easiest Setup and Most Implementable in Fall 2023.',
   },
   enterpriseClients: [
-    { name: 'FedEx', logo: 'fedex.png' },
-    { name: 'Bank of America', logo: 'bank-of-america.png' },
-    { name: 'Morgan Stanley', logo: 'morgan-stanley.png' },
-    { name: 'Nu Skin', logo: 'nu-skin.png' },
-    { name: 'Kemper', logo: 'kemper.png' },
-    { name: 'Walmart', logo: 'walmart.png' },
+    { name: 'FedEx', logo: 'fedex.png', height: 12 },
+    { name: 'Bank of America', logo: 'bank-of-america.png', height: 17 },
+    { name: 'Morgan Stanley', logo: 'morgan-stanley.png', height: 9 },
+    { name: 'Nu Skin', logo: 'nu-skin.png', height: 11 },
+    { name: 'Kemper', logo: 'kemper.png', height: 11 },
+    { name: 'Walmart', logo: 'walmart.png', height: 13 },
   ],
   shortAbout:
     'At BigID, I worked on enterprise privacy and AI-assisted workflows after leading illow’s core product experience as its sole UX designer. I was part of illow’s founding team and also led its visual identity and marketing design. My background in graphic design informs the clarity and visual execution of my product work.',
